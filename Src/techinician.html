@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technician Dashboard - SEM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* TEMA TEKNISI */
+        :root {
+            --primary: #2980B9;
+            --bg: #ECF0F1;
+            --white: #fff;
+            --text: #2C3E50;
+        }
+        * { margin:0; padding:0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: var(--bg); color: var(--text); padding-bottom: 50px;}
+
+        /* Navbar Sederhana */
+        header { background: #34495E; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .brand { font-weight: bold; font-size: 1.2rem; display: flex; gap: 10px; align-items: center; }
+        .tech-badge { background: #F1C40F; color: #333; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; text-transform: uppercase; }
+
+        .container { max-width: 800px; margin: 20px auto; padding: 0 15px; }
+
+        /* Kartu Job */
+        .job-card { background: var(--white); border-radius: 8px; padding: 20px; margin-bottom: 20px; border-left: 5px solid var(--primary); box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .job-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .job-id { font-weight: bold; color: #7f8c8d; font-size: 0.9rem; }
+        .status { padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; background: #D6EAF8; color: var(--primary); }
+
+        .job-details h3 { margin-bottom: 5px; }
+        .job-details p { font-size: 0.9rem; color: #555; margin-bottom: 15px; }
+
+        /* Tombol Aksi */
+        .action-group { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn { padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9rem; flex: 1; text-align: center; }
+        .btn-check { background: #95A5A6; color: white; }
+        .btn-install { background: var(--primary); color: white; }
+        .btn-calibrate { background: #27AE60; color: white; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Modal / Panel Kalibrasi */
+        .process-panel { background: #F8F9F9; padding: 15px; border-radius: 6px; margin-top: 15px; border: 1px dashed #BDC3C7; display: none; }
+        .step { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.9rem; }
+        .loading { color: var(--primary); font-style: italic; }
+        
+        .bpmn-ref { font-size: 0.7rem; color: #999; margin-top: 5px; display: block; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <i class="fas fa-tools"></i> SEM Technician <span class="tech-badge">INTERNAL</span>
+        </div>
+        <div>
+            <i class="fas fa-user"></i> Petugas #99
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <h2 style="margin-bottom: 15px;">Daftar Tugas (Job List)</h2>
+
+        <div class="job-card" id="job-1">
+            <div class="job-header">
+                <span class="job-id">JOB-2025-001</span>
+                <span class="status">Instalasi Baru</span>
+            </div>
+            <div class="job-details">
+                <h3>Pelanggan: Valereo (Dago, Bandung)</h3>
+                <p>Permintaan pemasangan perangkat monitoring baru.</p>
+                <span class="bpmn-ref">BPMN Level 3: Instalasi & Kalibrasi Awal</span>
+            </div>
+
+            <div class="process-panel" id="panel-1">
+                <div class="step" id="step-stock">
+                    <i class="fas fa-box"></i> Cek Stok Barang & Kit...
+                </div>
+                <div class="step" id="step-reg" style="display:none;">
+                    <i class="fas fa-wifi"></i> Pendaftaran Alat ke Cloud...
+                </div>
+                <div class="step" id="step-cal" style="display:none;">
+                    <i class="fas fa-tachometer-alt"></i> Mengkalibrasi Alat (NILM Setup)...
+                </div>
+                <div class="step" id="step-done" style="display:none; color: green; font-weight: bold;">
+                    <i class="fas fa-check-circle"></i> Selesai & Aktif!
+                </div>
+            </div>
+
+            <div class="action-group">
+                <button class="btn btn-check" onclick="checkEligibility()">1. Cek Kompatibilitas</button>
+                <button class="btn btn-install" id="btn-install" disabled onclick="startInstallation()">2. Install & Register</button>
+                <button class="btn btn-calibrate" id="btn-cal" disabled onclick="startCalibration()">3. Kalibrasi</button>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="job-header">
+                <span class="job-id">TICKET-SUPPORT-882</span>
+                <span class="status" style="background: #FDEDEC; color: #E74C3C;">Perbaikan</span>
+            </div>
+            <div class="job-details">
+                <h3>Pelanggan: Ibu Nurul</h3>
+                <p>Laporan: "Sensor tidak membaca penggunaan mesin cuci".</p>
+                <span class="bpmn-ref">BPMN Level 3: Customer Support & Incident Reporting</span>
+            </div>
+            <div class="action-group">
+                <button class="btn btn-check" onclick="alert('Membuka detail tiket...')">Lihat Detail Tiket</button>
+                <button class="btn btn-install" onclick="alert('Tiket ditandai sedang dikerjakan')">Ambil Tugas</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // LOGIC TEKNISI (Simulasi Proses BPMN)
+
+        function checkEligibility() {
+            var compatible = confirm("Apakah rumah kompatibel? (Listrik Stabil, Wi-Fi Tersedia)");
+            if(compatible) {
+                alert("Rumah Kompatibel! Lanjut ke Instalasi.");
+                document.getElementById('btn-install').disabled = false;
+                document.getElementById('panel-1').style.display = 'block';
+                document.getElementById('step-stock').innerHTML = '<i class="fas fa-check"></i> Stok Barang Tersedia';
+            } else {
+                alert("Instalasi Dibatalkan: Rumah tidak kompatibel.");
+            }
+        }
+
+        function startInstallation() {
+            var stepReg = document.getElementById('step-reg');
+            stepReg.style.display = 'flex';
+            stepReg.innerHTML = '<i class="fas fa-spinner fa-spin loading"></i> Mendaftarkan Serial Number ke Cloud...';
+
+            setTimeout(function() {
+                stepReg.innerHTML = '<i class="fas fa-check"></i> Alat Terdaftar di Cloud SEM.';
+                document.getElementById('btn-cal').disabled = false;
+                document.getElementById('btn-install').disabled = true;
+                alert("Alat terpasang secara fisik dan digital. Silakan Kalibrasi.");
+            }, 2000);
+        }
+
+        function startCalibration() {
+            var stepCal = document.getElementById('step-cal');
+            stepCal.style.display = 'flex';
+            stepCal.innerHTML = '<i class="fas fa-spinner fa-spin loading"></i> Menjalankan sinyal tes NILM...';
+
+            setTimeout(function() {
+                stepCal.innerHTML = '<i class="fas fa-check"></i> Kalibrasi Selesai (Akurasi 99%).';
+                document.getElementById('step-done').style.display = 'flex';
+                document.getElementById('btn-cal').disabled = true;
+                alert("Pekerjaan Selesai! Alat kini aktif memonitor.");
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

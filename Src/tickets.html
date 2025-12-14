@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiket - SEM App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #E67E22; --bg: #F4F7F6; --white: #ffffff; --text: #2C3E50; --danger: #E74C3C; }
+        * { margin:0; padding:0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: var(--bg); color: var(--text); }
+        .app-container { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+        
+        .sidebar { background: var(--white); width: 260px; height: 100vh; position: fixed; padding: 20px; border-right: 1px solid #eee; z-index: 100; transition: transform 0.3s; }
+        .brand { color: var(--primary); font-size: 1.5rem; font-weight: 800; margin-bottom: 2rem; display: flex; align-items: center; gap: 10px; }
+        .nav-links li { list-style: none; margin-bottom: 10px; }
+        .nav-links a { display: flex; align-items: center; gap: 15px; padding: 12px; color: var(--text); text-decoration: none; border-radius: 8px; transition: 0.2s; }
+        .nav-links a:hover, .nav-links a.active { background: #FFF0E0; color: var(--primary); font-weight: bold; }
+        .badge-count { background: var(--danger); color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.7rem; margin-left: auto; font-weight: bold; }
+
+        .main-content { grid-column: 2; padding: 2rem; }
+        .mobile-header { display: none; background: var(--white); padding: 15px; position: sticky; top: 0; z-index: 99; justify-content: space-between; align-items: center; }
+        
+        .ticket-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .card { background: var(--white); padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 10px; }
+        .btn-submit { background: var(--primary); color: white; border: none; padding: 12px; width: 100%; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        
+        .ticket-item { border-bottom: 1px solid #eee; padding: 15px 0; }
+        .badge { padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; }
+        .badge-process { background: #FCF3CF; color: #D4AC0D; }
+
+        @media (max-width: 900px) { .ticket-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) { .app-container { display: block; } .sidebar { transform: translateX(-100%); } .sidebar.active { transform: translateX(0); } .mobile-header { display: flex; } .main-content { padding: 1rem; } }
+    </style>
+</head>
+<body>
+    <header class="mobile-header">
+        <div class="brand" style="margin:0; font-size: 1.2rem;"><i class="fas fa-bolt"></i> SEM App</div>
+        <i class="fas fa-bars" onclick="document.getElementById('sidebar').classList.toggle('active')" style="color:var(--primary); font-size:1.5rem;"></i>
+    </header>
+
+    <div class="app-container">
+        <nav class="sidebar" id="sidebar">
+            <div class="brand"><i class="fas fa-bolt"></i> SEM Dashboard</div>
+            <ul class="nav-links">
+                <li><a href="customer.html"><i class="fas fa-chart-line"></i> Monitoring</a></li>
+                <li><a href="notifications.html"><i class="fas fa-bell"></i> Notifikasi <span class="badge-count">2</span></a></li>
+                <li><a href="tickets.html" class="active"><i class="fas fa-ticket-alt"></i> Tiket Saya</a></li>
+                <li><a href="#" style="color: var(--danger);"><i class="fas fa-sign-out-alt"></i> Keluar</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <h2 style="margin-bottom: 20px;">Layanan Pelanggan</h2>
+            <div class="ticket-grid">
+                <div class="card">
+                    <h3 style="margin-bottom: 15px; color: var(--primary);">Buat Tiket Baru</h3>
+                    <form onsubmit="event.preventDefault(); alert('Tiket Terkirim!');">
+                        <label>Kategori</label>
+                        <select><option>Kerusakan Alat</option><option>Aplikasi Error</option></select>
+                        <label>Deskripsi</label>
+                        <textarea rows="4" placeholder="Jelaskan masalah..."></textarea>
+                        <button class="btn-submit">Kirim Laporan</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 15px;">Riwayat Tiket</h3>
+                    <div class="ticket-item">
+                        <div style="display:flex; justify-content:space-between;"><strong>#TIKET-882</strong><span class="badge badge-process">Proses</span></div>
+                        <p style="font-size:0.9rem; color:#555;">Sensor mati.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
